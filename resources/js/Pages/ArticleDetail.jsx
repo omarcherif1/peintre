@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import PublicLayout from '@/Components/Layout/PublicLayout';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -6,6 +6,10 @@ export default function ArticleDetail({ article }) {
     const { t } = useLanguage();
     return (
         <PublicLayout>
+            <Head>
+                <title>{article.titre} — Blog · Chokri Benomrane</title>
+                <meta name="description" content={article.contenu ? article.contenu.replace(/<[^>]+>/g, '').slice(0, 160) : `Article de Chokri Benomrane : ${article.titre}`} />
+            </Head>
             <main className="min-h-screen pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop">
                 <div className="max-w-3xl mx-auto">
 
